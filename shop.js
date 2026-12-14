@@ -287,6 +287,7 @@ document.addEventListener("click", (e) => {
   if (c) {
     reset();
     if (c.dataset.cat) st.cats.add(c.dataset.cat);
+    else expanded = true;
     $("#nav").classList.remove("open");
     syncUI();
     render();
@@ -320,6 +321,24 @@ $("#activeF").addEventListener("click", (e) => {
   render();
 });
 
+// Modele z sekcji Bestselling clothing i Bestselling socks na https://shop.lasting.eu/en/
+const bestIds = [11, 1, 8, 2];
+$("#bestGrid").innerHTML = bestIds
+  .map((id) => {
+    const p = P.find((item) => item.id === id);
+    return `<a href="${p.url}"><div>${img(p)}</div><h3>${p.code}</h3><span>${p.name.split(" – ")[1]}</span><strong>${zl(p.price)}</strong></a>`;
+  })
+  .join("");
+let expanded = false;
+$("#showAll").onclick = () => {
+  expanded = true;
+  render();
+  const next = $("#grid").children[6];
+  if (next) {
+    next.scrollIntoView({ block: "start" });
+    next.querySelector("a").focus({ preventScroll: true });
+  }
+};
 function render() {
   let L = P.filter(
     (p) =>
@@ -363,6 +382,12 @@ function render() {
         .join("") +
       '<button data-rm="all:" style="border:0;background:none;color:var(--red)">Wyczyść wszystko</button>'
     : "";
+  const preview = !expanded && !ch.length && L.length > 6;
+  $("#showAll").hidden = !preview;
+  if (preview) {
+    $("#count").textContent = "Pokazano 6 z " + pl(L.length);
+    L = L.slice(0, 6);
+  }
   $("#grid").innerHTML = L.length
     ? L.map(
         (p, i) => `<article class="card" style="animation-delay:${i * 40}ms">
@@ -575,6 +600,7 @@ function route() {
   const p = P.find((x) => x.url === location.hash);
   $("#sklep").hidden = !!p;
   $("#home").hidden = !!p;
+  $("#afterShop").hidden = !!p;
   $("#detail").hidden = !p;
   document.title = p ? p.name + " | Lasting · Amigo Bike" : homeTitle;
   if (p) {
@@ -583,13 +609,17 @@ function route() {
   } else {
     $("#detail").replaceChildren();
     const target = document.getElementById(location.hash.slice(1));
-    if (target && ["sklep", "kategorie"].includes(target.id))
+    if (
+      target &&
+      ["sklep", "kategorie", "bestsellery", "merino"].includes(target.id)
+    )
       target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
 addEventListener("hashchange", route);
 $(".logo").addEventListener("click", () => {
+  expanded = false;
   reset();
   syncUI();
   render();
