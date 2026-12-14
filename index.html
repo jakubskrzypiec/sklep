@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amigo Bike – Lasting (demo sklepu)</title>
+    <link rel="icon" href="img/logo.png" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&amp;display=swap&amp;subset=latin-ext"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="main" id="hdr">
+      <div class="wrap">
+        <a class="logo" href="#top"
+          ><img src="img/logo.png" alt="Amigo Bike" /><span
+            ><b>Amigo Bike</b>Lasting</span
+          ></a
+        >
+        <nav class="cats" id="nav">
+          <a href="#sklep" data-cat="skarpety">Skarpety</a>
+          <a href="#sklep" data-cat="bielizna">Bielizna termo</a>
+          <a href="#sklep" data-cat="koszulki">Koszulki merino</a>
+          <a href="#sklep" data-cat="akcesoria">Akcesoria</a>
+          <a href="#merino">O merino</a>
+        </nav>
+        <label class="search"
+          ><svg
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="8" cy="8" r="6" />
+            <path d="M13 13l4 4" /></svg
+          ><input id="q" placeholder="Szukaj…" aria-label="Szukaj"
+        /></label>
+        <button class="cart-btn" id="openCart" aria-label="Koszyk">
+          <span class="ico"
+            ><svg
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 8h16l-1.5 12h-13z" />
+              <path d="M9 8V6a4 4 0 0 1 8 0v2" /></svg
+            ><span class="badge" id="cnt">0</span></span
+          >
+          <span><small>Koszyk</small><strong id="hsum">0 zł</strong></span>
+        </button>
+        <button class="burger" id="burger" aria-label="Menu">
+          <svg
+            width="24"
+            height="24"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="detail" class="wrap" hidden></main>
+    <div id="home">
+      <div class="hero" id="top">
+        <div class="bg">
+          <img
+            src="img/hero-lasting.webp"
+            alt="Koszulki merino Lasting na tle zamglonych gór"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="wrap">
+          <div class="txt">
+            <h1>Merino na<br />każdą trasę</h1>
+            <p class="lead">Koszulki i skarpety Lasting z wełny merino.</p>
+            <div class="ctas">
+              <a class="btn" href="#sklep" data-cat=""
+                >Zobacz kolekcję
+                <svg
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M3 8h10M9 4l4 4-4 4" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="selection wrap">
+        <div class="section-head">
+          <h2>Wybrane modele</h2>
+          <a href="#sklep" data-cat="">Cała kolekcja ↗</a>
+        </div>
+        <div class="shelf" id="featured"></div>
+      </section>
+      <section id="merino" class="story">
+        <img
+          loading="lazy"
+          src="img/merino.webp"
+          alt="Owce na górskim pastwisku"
+        />
+        <div>
+          <h2>Dlaczego merino?</h2>
+          <p>
+            W drodze pod górę szybko robi się ciepło. Na postoju wystarczy
+            podmuch wiatru, żeby poczuć chłód. Wełna merino pochłania wilgoć i
+            pomaga utrzymać ciepło, gdy zwalniasz tempo.
+          </p>
+          <p>
+            W koszulkach QUIDO i IRENA Lasting stosuje włókna o średnicy 16
+            mikrometrów. Cienką, miękką dzianinę możesz nosić bezpośrednio na
+            skórze.
+          </p>
+          <a href="#sklep" data-cat="koszulki">Zobacz koszulki merino ↗</a>
+        </div>
+      </section>
+      <section class="selection wrap" id="materialy">
+        <div class="section-head">
+          <h2>Wybierz materiał</h2>
+          <div class="tabs">
+            <button data-mat="pure" aria-pressed="true">100% merino</button
+            ><button data-mat="mix" aria-pressed="false">
+              Mieszanki z merino</button
+            ><button data-mat="tech" aria-pressed="false">Syntetyki</button>
+          </div>
+        </div>
+        <div id="byMaterial" aria-live="polite"></div>
+      </section>
+      <section class="sock-story wrap">
+        <a class="sock-photo" href="#produkt/whi"
+          ><img
+            loading="lazy"
+            src="img/p/whi-merino-trekking-socks.jpg"
+            alt="Skarpety WHI z wełną merino"
+        /></a>
+        <div>
+          <h2>Co włożyć do butów trekkingowych?</h2>
+          <p>
+            Na kilkudniową wędrówkę warto zabrać skarpety z merino. Wełna pomaga
+            ograniczać zapachy, a dodatek poliamidu wzmacnia dzianinę. W modelu
+            WHI te dwa włókna stanowią odpowiednio 55% i 39% składu.
+          </p>
+          <a href="#produkt/whi">Poznaj model WHI ↗</a>
+          <a href="#sklep" data-cat="skarpety">Wszystkie skarpety ↗</a>
+        </div>
+      </section>
+    </div>
+    <section id="sklep" hidden>
+      <div class="wrap">
+        <div class="sec-title">
+          <div>
+            <a href="#top" class="return">← Strona główna</a>
+            <h2 id="shopTitle">Wszystkie produkty</h2>
+          </div>
+          <button class="btn outline sm fab-filter" id="fabFilter">
+            <svg
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M1 3h12M3 7h8M5 11h4" /></svg
+            >Filtry
+          </button>
+        </div>
+        <div class="acts" id="acts"></div>
+        <div class="shop">
+          <aside class="filters" id="filters"></aside>
+          <div>
+            <div class="toolbar">
+              <span id="count"></span>
+              <select id="sort" aria-label="Sortowanie">
+                <option value="pop">Polecane</option>
+                <option value="asc">Cena: od najniższej</option>
+                <option value="desc">Cena: od najwyższej</option>
+                <option value="name">Nazwa A–Z</option>
+              </select>
+            </div>
+            <div class="active-f" id="activeF"></div>
+            <div class="grid" id="grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="cols">
+          <div class="about">
+            <h5>Amigo Bike</h5>
+            <p>Dystrybutor marki Lasting w Polsce</p>
+          </div>
+          <div>
+            <h5>Sklep</h5>
+            <ul>
+              <li><a href="#sklep" data-cat="skarpety">Skarpety</a></li>
+              <li>
+                <a href="#sklep" data-cat="bielizna">Bielizna termoaktywna</a>
+              </li>
+              <li><a href="#sklep" data-cat="koszulki">Koszulki merino</a></li>
+              <li><a href="#sklep" data-cat="akcesoria">Akcesoria</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>O kolekcji</h5>
+            <ul>
+              <li><a href="#merino">Dlaczego merino?</a></li>
+              <li><a href="#materialy">Materiały</a></li>
+              <li><a href="#sklep" data-cat="">Wszystkie produkty</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Kontakt</h5>
+            <ul>
+              <li>tel. 32 226 13 84</li>
+              <li>info@amigo-bike.pl</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copy">
+          <span>© 2026 Amigo Bike – wszelkie prawa zastrzeżone</span
+          ><span>Demo · Ceny i rozmiary przykładowe</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="overlay" id="ov"></div>
+    <aside class="drawer" id="drawer" aria-label="Koszyk">
+      <div class="hd">
+        <h3>Koszyk<small id="dcnt"></small></h3>
+        <button class="x" data-close aria-label="Zamknij">
+          <svg width="14" height="14" stroke="currentColor" stroke-width="2">
+            <path d="M2 2l10 10M12 2L2 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="items" id="items"></div>
+      <div class="ft" id="dft">
+        <div class="total"><span>Razem</span><b id="sum">0 zł</b></div>
+        <div class="note">Ceny przykładowe · Wersja demonstracyjna</div>
+        <button class="btn block" id="quote">Zapytaj o produkty</button>
+      </div>
+    </aside>
+    <div class="modal" id="modal" role="dialog">
+      <button class="x" data-close aria-label="Zamknij">
+        <svg width="14" height="14" stroke="currentColor" stroke-width="2">
+          <path d="M2 2l10 10M12 2L2 12" />
+        </svg>
+      </button>
+      <div id="mbody"></div>
+    </div>
+    <div class="toast" id="toast">
+      <i
+        ><svg
+          width="12"
+          height="12"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2.4"
+        >
+          <path d="M2 6.5l2.5 2.5L10 3" /></svg></i
+      ><span></span>
+    </div>
+
+    <script src="shop.js"></script>
+  </body>
+</html>
