@@ -2113,12 +2113,12 @@ section {
 
 /* Kolekcja */
 :root {
-  --ink: #212421;
+  --ink: #1b1b1e;
   --muted: #626661;
-  --red: #b83028;
+  --red: #cd322c;
   --bg: #f6f6f4;
   --r: 3px;
-  --head: "DM Sans", Arial, sans-serif;
+  --head: "Montserrat", Arial, sans-serif;
 }
 body,
 button,
@@ -2149,23 +2149,22 @@ header.main .wrap {
   height: 46px;
 }
 nav.cats a {
-  font-size: 15px;
-  font-weight: 450;
-  padding-inline: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  padding-inline: 9px;
 }
 .search {
   max-width: 200px;
-  border-radius: 0;
-  background: transparent;
-  border-bottom: 1px solid #caccc9;
-  padding-inline: 4px;
+  border-radius: 6px;
+  background: #f5f5f6;
+  padding-inline: 12px;
 }
 .search:focus-within {
   border-color: transparent;
   border-bottom-color: var(--ink);
 }
 .cart-btn strong {
-  font-weight: 500;
+  font-weight: 600;
 }
 .hero .txt {
   animation: none;
@@ -2180,41 +2179,41 @@ nav.cats a {
 .hero:before {
   background: linear-gradient(
     90deg,
-    rgba(13, 20, 17, 0.71) 0%,
-    rgba(13, 20, 17, 0.4) 34%,
+    rgba(13, 20, 17, 0.84) 0%,
+    rgba(13, 20, 17, 0.54) 34%,
     rgba(13, 20, 17, 0.04) 70%
   );
 }
 .hero h1 {
-  font-size: clamp(60px, 6.35vw, 108px);
+  font-size: clamp(54px, 5.95vw, 96px);
   letter-spacing: -0.052em;
   line-height: 1.02;
-  font-weight: 400;
-  margin: 0;
+  font-weight: 700;
+  margin: 18px 0 0;
 }
 .hero p.lead {
   text-wrap: balance;
   font-size: 17px;
-  max-width: none;
+  max-width: min(420px, 38vw);
   margin: 23px 0 34px;
   font-weight: 400;
 }
 .btn,
 .btn.sm {
-  font-weight: 500;
+  font-weight: 600;
   border-radius: 3px;
   font-size: 15px;
 }
 .hero .btn {
-  background: #fff;
-  color: var(--ink);
+  background: var(--red);
+  color: white;
   border: none;
   gap: 38px;
   padding: 15px 24px;
-  border-radius: 2px;
+  border-radius: 5px;
 }
 .hero .btn:hover {
-  background: #eaece6;
+  background: var(--red-d);
   transform: none;
 }
 .selection,
@@ -2235,7 +2234,7 @@ nav.cats a {
 .pd h1,
 .form h2,
 .drawer h3 {
-  font-weight: 400;
+  font-weight: 700;
   text-transform: none;
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -2247,7 +2246,8 @@ nav.cats a {
 .return {
   display: inline-block;
   font-size: 15px;
-  font-weight: 450;
+  font-weight: 600;
+  color: var(--red);
   border-bottom: 1px solid currentColor;
   padding-bottom: 3px;
 }
@@ -2291,7 +2291,7 @@ nav.cats a {
 }
 .shelf h3 {
   font-size: 19px;
-  font-weight: 500;
+  font-weight: 600;
   margin: 19px 0 3px;
   letter-spacing: -0.02em;
 }
@@ -2304,7 +2304,7 @@ nav.cats a {
   text-transform: uppercase;
 }
 .shelf strong {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 16px;
   display: block;
   margin-top: 8px;
@@ -2316,7 +2316,8 @@ nav.cats a {
   align-items: center;
 }
 .story {
-  background: #eff0e9;
+  background: #202a25;
+  color: white;
   padding: 0;
 }
 .story img {
@@ -2359,8 +2360,8 @@ nav.cats a {
 }
 .tabs button[aria-pressed="true"],
 .tabs button:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--red);
+  color: var(--red);
 }
 #byMaterial {
   display: grid;
@@ -2374,7 +2375,7 @@ nav.cats a {
 }
 #byMaterial > div:first-child h3 {
   font-size: 27px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
@@ -2432,7 +2433,7 @@ summary,
 footer.site h5,
 .drawer h3,
 .form h2 {
-  font-weight: 500;
+  font-weight: 600;
 }
 .filters h4,
 footer.site h5 {
@@ -2484,7 +2485,7 @@ details p {
   margin-top: 14px;
 }
 .more b {
-  font-weight: 500;
+  font-weight: 600;
 }
 .drawer h3,
 .form h2 {
@@ -2649,7 +2650,7 @@ footer.site {
     margin-inline: 8px;
   }
   .hero:before {
-    background: linear-gradient(0deg, #101511d9, #14181252 60%, transparent);
+    background: linear-gradient(0deg, #101511d9, #14121191 60%, transparent);
   }
   .hero .wrap {
     min-height: 520px;
@@ -2673,7 +2674,7 @@ footer.site {
   #home h2,
   .sec-title h2,
   .more h2 {
-    font-size: 30px;
+    font-size: 27px;
   }
   .shelf {
     gap: 26px 12px;
@@ -2715,5 +2716,159 @@ footer.site {
   }
   #sklep {
     padding-block: 28px 52px;
+  }
+}
+
+.contact-bar {
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+}
+.contact-bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 34px;
+}
+.contact-bar span {
+  margin-right: auto;
+  font-weight: 500;
+}
+.contact-bar span:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #ee4239;
+  transform: rotate(45deg);
+  margin-right: 12px;
+}
+.contact-bar a:hover {
+  text-decoration: underline;
+}
+.hero h1 span {
+  color: #f3463e;
+}
+.hero .eyebrow {
+  color: white;
+}
+.spot {
+  position: absolute;
+  bottom: 32px;
+  right: max(5%, (100vw - 1300px)/2);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 20px 7px 7px;
+  border-radius: 32px;
+  border: 1px solid #ffffff5e;
+  background: #151515a8;
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 600;
+}
+.spot span {
+  background: white;
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 23px Arial;
+}
+.spot:hover span {
+  background: var(--red);
+  color: white;
+}
+.section-head .eyebrow {
+  font-size: 10px;
+  color: var(--red);
+  margin-bottom: 13px;
+}
+.section-head {
+  align-items: flex-end;
+}
+.section-head a:hover,
+.sock-story div a:hover,
+.return:hover {
+  color: var(--ink);
+}
+.shelf a div,
+.card .img,
+.sock-photo {
+  border-radius: 6px;
+}
+.shelf h3,
+.shelf strong,
+.price b {
+  font-weight: 700;
+}
+.story p {
+  color: #e1e6e2;
+}
+.story a {
+  color: white;
+  border-color: #ef5149;
+  border-width: 2px;
+}
+.story a:hover {
+  color: #ff887e;
+}
+.tabs button {
+  font-weight: 600;
+}
+@media (max-width: 1210px) {
+  nav.cats a {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 900px) {
+  nav.cats a {
+    font-size: 14px;
+  }
+  .hero p.lead {
+    max-width: 340px;
+  }
+}
+@media (max-width: 740px) {
+  .spot,
+  .contact-bar a {
+    display: none;
+  }
+  .contact-bar span {
+    margin: auto;
+  }
+  .contact-bar {
+    font-size: 11px;
+  }
+  .section-head a {
+    font-size: 13px;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+  }
+}
+@media (max-width: 600px) {
+  .hero p.lead {
+    max-width: 310px;
+    font-size: 15px;
+  }
+  .hero h1 {
+    font-size: clamp(41px, 12vw, 60px);
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .section-head {
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .hero .bg img {
+    object-position: 100% center;
   }
 }
