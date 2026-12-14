@@ -611,7 +611,9 @@ function route() {
     const target = document.getElementById(location.hash.slice(1));
     if (
       target &&
-      ["sklep", "kategorie", "bestsellery", "merino"].includes(target.id)
+      ["sklep", "kategorie", "bestsellery", "merino", "kontakt"].includes(
+        target.id,
+      )
     )
       target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
