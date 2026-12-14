@@ -188,60 +188,14 @@ const ICO = {
 };
 
 // ---------- kafelki + aktywności ----------
-function shelf(products) {
-  return products
-    .map(
-      (p) =>
-        `<a href="${p.url}"><div>${img(p)}</div><h3>${p.code}</h3><span>${p.name.split(" – ")[1]}</span><strong>${zl(p.price)}</strong></a>`,
-    )
-    .join("");
-}
-$("#featured").innerHTML = shelf(
-  [11, 2, 8, 6].map((id) => P.find((p) => p.id === id)),
-);
-const materials = {
-  pure: [
-    "Czysta wełna merino",
-    "QUIDO i IRENA powstają z lekkiej dzianiny o gramaturze 160 g/m². W ciepłe dni wystarczy sama koszulka. Kiedy temperatura spada, załóż na nią bluzę.",
-  ],
-  mix: [
-    "Merino z dodatkami",
-    "W modelu WESOR wełna stanowi 90% dzianiny, w skarpetach WHI jest jej 55%. Poliamid dodaje wytrzymałości w miejscach narażonych na tarcie.",
-  ],
-  tech: [
-    "Włókna syntetyczne",
-    "Szukasz odzieży bez wełny? W tej grupie znajdziesz bezszwową bieliznę, kominiarkę i skarpety na szlak lub na narty.",
-  ],
-};
-function showMaterial(key) {
-  const [title, copy] = materials[key];
-  const models = P.filter((p) => {
-    const m = specs[p.id][0];
-    return (
-      key ===
-      (m.startsWith("100%") ? "pure" : m.includes("merino") ? "mix" : "tech")
-    );
-  });
-  $$(".tabs button").forEach((b) =>
-    b.setAttribute("aria-pressed", String(b.dataset.mat === key)),
-  );
-  $("#byMaterial").innerHTML =
-    `<div><h3>${title}</h3><p>${copy}</p></div><div class="shelf">${shelf(models)}</div>`;
-}
-$$(".tabs button").forEach(
-  (b) => (b.onclick = () => showMaterial(b.dataset.mat)),
-);
-showMaterial("pure");
-$("#acts").insertAdjacentHTML(
-  "beforeend",
-  Object.entries(ACTS)
-    .map(
-      ([k, v]) => `<a class="chip-btn" href="#sklep" data-act="${k}">${v}</a>`,
-    )
-    .join(""),
-);
-
-// ---------- filtry ----------
+const categoryImages = { skarpety: 2, bielizna: 6, koszulki: 8, akcesoria: 12 };
+$("#kategorie").innerHTML = Object.entries(CATS)
+  .map(([key, title]) => {
+    const p = P.find((item) => item.id === categoryImages[key]);
+    const count = P.filter((item) => item.cat === key).length;
+    return `<a href="#sklep" data-cat="${key}"><img src="img/p/${p.img}.jpg" alt=""><div><strong>${title}</strong><small>${pl(count)}</small></div><span aria-hidden="true">→</span></a>`;
+  })
+  .join("");
 const st = {
   cats: new Set(),
   sizes: new Set(),
@@ -251,12 +205,17 @@ const st = {
   sort: "pop",
 };
 const allSizes = [...new Set(P.flatMap((p) => p.sizes))];
-$("#filters").innerHTML = `<h4>Kategoria</h4>${Object.entries(CATS)
-  .map(
-    ([k, v]) =>
-      `<label><input type="checkbox" data-f="cats" value="${k}">${v}<small>${P.filter((p) => p.cat === k).length}</small></label>`,
-  )
-  .join("")}
+$("#filters").innerHTML =
+  `<h4>Aktywność</h4><div class="acts" id="acts">${Object.entries(ACTS)
+    .map(
+      ([k, v]) => `<a class="chip-btn" href="#sklep" data-act="${k}">${v}</a>`,
+    )
+    .join("")}</div><h4>Kategoria</h4>${Object.entries(CATS)
+    .map(
+      ([k, v]) =>
+        `<label><input type="checkbox" data-f="cats" value="${k}">${v}<small>${P.filter((p) => p.cat === k).length}</small></label>`,
+    )
+    .join("")}
 <h4>Rozmiar</h4><div class="szs">${allSizes.map((s) => `<label><input type="checkbox" data-f="sizes" value="${s}"><span>${s}</span></label>`).join("")}</div>
 <h4>Cena do: <span id="maxv">${zl(MAXP)}</span></h4><input type="range" id="max" min="10" max="${MAXP}" step="5" value="${MAXP}" aria-label="Maksymalna cena"><div class="range-v"><span>10 zł</span><span>${zl(MAXP)}</span></div>
 <button class="btn block sm" id="fDone" style="margin-top:20px">Pokaż produkty</button>`;
@@ -308,7 +267,7 @@ function syncUI() {
   $("#max").value = st.max;
   $("#maxv").textContent = zl(st.max);
   const one = st.cats.size === 1 ? [...st.cats][0] : null;
-  $$("nav.cats a").forEach((a) =>
+  $$("nav.cats a, #kategorie a").forEach((a) =>
     a.classList.toggle("on", !!one && a.dataset.cat === one),
   );
   $$(".chip-btn").forEach((a) =>
@@ -335,6 +294,7 @@ document.addEventListener("click", (e) => {
   }
   const a = e.target.closest("[data-act]");
   if (a) {
+    e.preventDefault();
     const k = a.dataset.act,
       was = st.act === k;
     reset();
@@ -613,9 +573,8 @@ function route() {
   closeAll();
   $("#nav").classList.remove("open");
   const p = P.find((x) => x.url === location.hash);
-  const catalog = location.hash === "#sklep";
-  $("#sklep").hidden = !catalog;
-  $("#home").hidden = !!p || catalog;
+  $("#sklep").hidden = !!p;
+  $("#home").hidden = !!p;
   $("#detail").hidden = !p;
   document.title = p ? p.name + " | Lasting · Amigo Bike" : homeTitle;
   if (p) {
@@ -624,7 +583,7 @@ function route() {
   } else {
     $("#detail").replaceChildren();
     const target = document.getElementById(location.hash.slice(1));
-    if (target && ["merino", "materialy"].includes(target.id))
+    if (target && ["sklep", "kategorie"].includes(target.id))
       target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }

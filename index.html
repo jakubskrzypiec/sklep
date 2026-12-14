@@ -32,7 +32,7 @@
           <a href="#sklep" data-cat="bielizna">Bielizna termo</a>
           <a href="#sklep" data-cat="koszulki">Koszulki merino</a>
           <a href="#sklep" data-cat="akcesoria">Akcesoria</a>
-          <a href="#merino">O merino</a>
+          <a href="#sklep" data-cat="">Cały sklep</a>
         </nav>
         <label class="search"
           ><svg
@@ -79,109 +79,25 @@
 
     <main id="detail" class="wrap" hidden></main>
     <div id="home">
-      <div class="hero" id="top">
-        <div class="bg">
-          <img
-            src="img/hero-lasting.webp"
-            alt="Koszulki merino Lasting na tle zamglonych gór"
-            fetchpriority="high"
-          />
-        </div>
+      <div class="collection-banner" id="top">
         <div class="wrap">
-          <div class="txt">
-            <span class="eyebrow"><i></i>Lasting　/　Kolekcja merino</span>
-            <h1>Merino na<br />każdą trasę<span>.</span></h1>
-            <p class="lead">
-              Na rower, na szlak i na co dzień. Poznaj koszulki i skarpety
-              Lasting z wełny merino.
-            </p>
-            <div class="ctas">
-              <a class="btn" href="#sklep" data-cat=""
-                >Zobacz kolekcję
-                <svg
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                >
-                  <path d="M3 8h10M9 4l4 4-4 4" /></svg
-              ></a>
-            </div>
-          </div>
+          <span class="eyebrow"><i></i>Lasting × Amigo Bike</span>
+          <h1>Odzież i skarpety<br />na szlak i rower</h1>
+          <a class="btn" href="#sklep" data-cat=""
+            >Zobacz produkty <span aria-hidden="true">→</span></a
+          >
         </div>
-        <a class="spot" href="#produkt/irena-4141"
-          ><span aria-hidden="true">+</span> IRENA 4141　/　259 zł</a
-        >
       </div>
-
-      <section class="selection wrap">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow"><i></i>Kolekcja Lasting</span>
-            <h2>Wybrane modele</h2>
-          </div>
-          <a href="#sklep" data-cat="">Cała kolekcja ↗</a>
-        </div>
-        <div class="shelf" id="featured"></div>
-      </section>
-      <section id="merino" class="story">
-        <img
-          loading="lazy"
-          src="img/merino.webp"
-          alt="Owce na górskim pastwisku"
-        />
-        <div>
-          <h2>Dlaczego merino?</h2>
-          <p>
-            W drodze pod górę szybko robi się ciepło. Na postoju wystarczy
-            podmuch wiatru, żeby poczuć chłód. Wełna merino pochłania wilgoć i
-            pomaga utrzymać ciepło, gdy zwalniasz tempo.
-          </p>
-          <p>
-            W koszulkach QUIDO i IRENA Lasting stosuje włókna o średnicy 16
-            mikrometrów. Cienką, miękką dzianinę możesz nosić bezpośrednio na
-            skórze.
-          </p>
-          <a href="#sklep" data-cat="koszulki">Zobacz koszulki merino ↗</a>
-        </div>
-      </section>
-      <section class="selection wrap" id="materialy">
-        <div class="section-head">
-          <h2>Wybierz materiał</h2>
-          <div class="tabs">
-            <button data-mat="pure" aria-pressed="true">100% merino</button
-            ><button data-mat="mix" aria-pressed="false">
-              Mieszanki z merino</button
-            ><button data-mat="tech" aria-pressed="false">Syntetyki</button>
-          </div>
-        </div>
-        <div id="byMaterial" aria-live="polite"></div>
-      </section>
-      <section class="sock-story wrap">
-        <a class="sock-photo" href="#produkt/whi"
-          ><img
-            loading="lazy"
-            src="img/p/whi-merino-trekking-socks.jpg"
-            alt="Skarpety WHI z wełną merino"
-        /></a>
-        <div>
-          <h2>Co włożyć do butów trekkingowych?</h2>
-          <p>
-            Na kilkudniową wędrówkę warto zabrać skarpety z merino. Wełna pomaga
-            ograniczać zapachy, a dodatek poliamidu wzmacnia dzianinę. W modelu
-            WHI te dwa włókna stanowią odpowiednio 55% i 39% składu.
-          </p>
-          <a href="#produkt/whi">Poznaj model WHI ↗</a>
-          <a href="#sklep" data-cat="skarpety">Wszystkie skarpety ↗</a>
-        </div>
-      </section>
+      <nav
+        class="categories wrap"
+        id="kategorie"
+        aria-label="Kategorie produktów"
+      ></nav>
     </div>
-    <section id="sklep" hidden>
+    <section id="sklep">
       <div class="wrap">
         <div class="sec-title">
           <div>
-            <a href="#top" class="return">← Strona główna</a>
             <h2 id="shopTitle">Wszystkie produkty</h2>
           </div>
           <button class="btn outline sm fab-filter" id="fabFilter">
@@ -196,7 +112,7 @@
             >Filtry
           </button>
         </div>
-        <div class="acts" id="acts"></div>
+
         <div class="shop">
           <aside class="filters" id="filters"></aside>
           <div>
@@ -235,10 +151,9 @@
             </ul>
           </div>
           <div>
-            <h5>O kolekcji</h5>
+            <h5>Kolekcja</h5>
             <ul>
-              <li><a href="#merino">Dlaczego merino?</a></li>
-              <li><a href="#materialy">Materiały</a></li>
+              <li><a href="#kategorie">Kategorie</a></li>
               <li><a href="#sklep" data-cat="">Wszystkie produkty</a></li>
             </ul>
           </div>
